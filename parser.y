@@ -4,8 +4,11 @@
 
     int symval[26] = {0};
     int symdec[26] = {0};
+
     int expr_err = 0;
     int exec_if_block = 1;
+    int in_func_block = 0;
+    int in_while_block = 0;
 
     extern FILE *yyin;
 
@@ -14,7 +17,7 @@
 
 %}
 
-%token LET CONST EQUAL INC ID NUM PRINT IF
+%token LET CONST EQUAL INC ID NUM PRINT IF FUNCTION WHILE
 
 %left '<' '>'
 %left '+' '-'
@@ -38,6 +41,35 @@ stmt:
     | print_stmt
     | increment_stmt
     | if_stmt
+    | func_decl
+    | func_call
+    | while_stmt
+    ;
+
+while_stmt:
+    WHILE '(' expr ')' '{' { in_while_block = 1; } stmt_list '}' {
+        in_while_block = 0;
+        if (exec_if_block && !in_func_block) {
+            printf("Detected while loop.\n");
+        }
+    }
+    ;
+
+func_call:
+    ID '(' param_list ')' ';' {
+        printf("Function Called : %c\n", $1 + 'a');
+    }
+    ;
+
+func_decl:
+    FUNCTION ID '(' param_list ')' '{' { in_func_block = 1; } stmt '}' {
+        in_func_block = 0;
+        printf("Function Declaration : %c\n", $2 + 'a');
+    }
+
+param_list:
+    ID
+    | param_list ',' ID
     ;
 
 if_stmt:
@@ -47,7 +79,7 @@ if_stmt:
 
 increment_stmt:
     INC ID ';' {
-        if(exec_if_block) {
+        if(exec_if_block && !in_func_block) {
             
             if (!symdec[$2]) {
             printf("Variable not declared %c\n", $2 + 'a');
@@ -59,7 +91,7 @@ increment_stmt:
         }
     }
     | ID INC ';' {
-        if(exec_if_block) {
+        if(exec_if_block && !in_func_block) {
 
             if (!symdec[$1]) {
             printf("Variable not declared %c\n", $1 + 'a');
@@ -74,10 +106,10 @@ increment_stmt:
 
 print_stmt:
     PRINT '(' ID ')' ';' {
-        if(exec_if_block) {
+        if(exec_if_block && !in_func_block) {
 
             if(symdec[$3]) {
-                printf("%c = %d\n", $3 + 'a', symval[$3]);
+                printf("Printed : %c = %d\n", $3 + 'a', symval[$3]);
             } else {
                 printf("Variable not declared : %c\n", $3 + 'a');
             }
@@ -89,7 +121,7 @@ decl_stmt:
     LET ID '=' expr ';' {
         if(expr_err) {
             expr_err = 0;
-        } else if(exec_if_block) {
+        } else if(exec_if_block && !in_func_block) {
 
             if(symdec[$2]) {
                 printf("Variable already declared : %c = %d\n", $2 + 'a', $4);
@@ -108,7 +140,7 @@ assign_stmt:
     ID '=' expr ';' {
         if(expr_err) {
             expr_err = 0;
-        } else if(exec_if_block) {
+        } else if(exec_if_block && !in_func_block) {
 
             if(!symdec[$1]) {
             printf("Variable not declared : %c\n", $1 + 'a');

@@ -61,7 +61,9 @@ extern int yydebug;
     ID = 262,                      /* ID  */
     NUM = 263,                     /* NUM  */
     PRINT = 264,                   /* PRINT  */
-    IF = 265                       /* IF  */
+    IF = 265,                      /* IF  */
+    FUNCTION = 266,                /* FUNCTION  */
+    WHILE = 267                    /* WHILE  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif

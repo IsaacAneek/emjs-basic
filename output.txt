@@ -1,2 +1,10 @@
 Declared : a = 5
-a = 5
+Declared : b = 10
+Incremented a = 6
+Incremented a = 7
+Function Declaration : f
+Assigned : a = 8
+Printed : a = 8
+Detected while loop.
+Function Called : f
+Printed : a = 8
