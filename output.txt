@@ -1,0 +1,2 @@
+Declared : a = 5
+a = 5
