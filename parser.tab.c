@@ -482,7 +482,7 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  3
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   92
+#define YYLAST   89
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  24
@@ -575,7 +575,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-27)
+#define YYPACT_NINF (-56)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -589,14 +589,14 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-     -27,     4,    46,   -27,    11,    12,     7,    23,    40,    34,
-      58,   -27,   -27,   -27,   -27,   -27,   -27,   -27,   -27,   -27,
-      25,    43,    56,    74,     1,    75,     1,    64,     1,     1,
-     -27,   -27,   -27,   -17,   -27,   -27,    20,    65,    47,    74,
-      55,    31,    61,    79,     1,     1,     1,     1,     1,     1,
-     -27,    66,   -27,    54,    67,   -27,   -27,   -27,    13,    13,
-      22,    22,   -27,   -27,   -27,    69,    70,   -27,    46,   -27,
-     -27,    71,    46,     5,   -27,    72,   -27,   -27
+     -56,     1,    35,   -56,     5,    24,     7,    29,    52,    32,
+      53,   -56,   -56,   -56,   -56,   -56,   -56,   -56,   -56,   -56,
+      30,    47,    50,    67,    58,    68,    58,    57,    58,    58,
+     -56,   -56,   -56,    -6,   -56,   -56,    -7,    59,    36,    67,
+      44,    20,    54,    71,    58,    58,    58,    58,    58,    58,
+     -56,    60,   -56,    43,    61,   -56,   -56,   -56,    12,    12,
+      51,    51,   -56,   -56,   -56,    63,    64,   -56,    35,   -56,
+      35,    65,    35,    66,   -56,    69,   -56,   -56
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -611,14 +611,14 @@ static const yytype_int8 yydefact[] =
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
       26,     0,    20,     0,     0,    25,    15,    19,    34,    33,
       29,    30,    31,    32,    24,     0,     0,    13,     0,    16,
-       4,     0,     0,     0,    21,     0,    14,    17
+       0,     0,     0,     0,    21,     0,    14,    17
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-     -27,   -27,    15,     6,   -27,   -27,   -27,   -27,   -27,    51,
-     -27,   -27,   -27,   -27,   -27,   -27,   -26
+     -56,   -56,   -56,   -55,   -56,   -56,   -56,   -56,   -56,    39,
+     -56,   -56,   -56,   -56,   -56,   -56,   -26
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
@@ -633,30 +633,28 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-      38,    42,    40,    41,     3,    43,    34,    35,     4,     5,
-       6,    22,     7,     8,     9,    10,    20,    21,    58,    59,
-      60,    61,    62,    63,    23,    76,    46,    47,    48,    49,
-      24,    44,    45,    46,    47,    48,    49,    48,    49,    27,
-      25,    50,    44,    45,    46,    47,    48,    49,    29,     4,
-       5,     6,    55,     7,     8,     9,    10,    26,    44,    45,
-      46,    47,    48,    49,    30,    52,    44,    45,    46,    47,
-      48,    49,    66,    54,    71,    28,    43,    31,    75,    32,
-      37,    39,    56,    51,    57,    73,    67,    64,    68,    69,
-      53,    74,    77
+      38,     3,    40,    41,    44,    45,    46,    47,    48,    49,
+      20,    22,    42,    71,    50,    73,    43,    75,    58,    59,
+      60,    61,    62,    63,    23,    46,    47,    48,    49,    21,
+      24,    44,    45,    46,    47,    48,    49,    27,     4,     5,
+       6,    55,     7,     8,     9,    10,    25,    44,    45,    46,
+      47,    48,    49,    29,    52,    44,    45,    46,    47,    48,
+      49,    66,    54,    34,    35,    43,    48,    49,    30,    26,
+      28,    31,    32,    37,    39,    56,    57,    51,    53,     0,
+      67,    64,    68,    69,     0,    74,    76,     0,     0,    77
 };
 
 static const yytype_int8 yycheck[] =
 {
-      26,    18,    28,    29,     0,    22,     5,     6,     3,     4,
-       5,     4,     7,     8,     9,    10,     5,     5,    44,    45,
-      46,    47,    48,    49,    17,    20,    13,    14,    15,    16,
-      23,    11,    12,    13,    14,    15,    16,    15,    16,     5,
-      17,    21,    11,    12,    13,    14,    15,    16,    23,     3,
-       4,     5,    21,     7,     8,     9,    10,    17,    11,    12,
-      13,    14,    15,    16,    21,    18,    11,    12,    13,    14,
-      15,    16,    18,    18,    68,    17,    22,    21,    72,     5,
-       5,    17,    21,    18,     5,    70,    19,    21,    19,    19,
-      39,    20,    20
+      26,     0,    28,    29,    11,    12,    13,    14,    15,    16,
+       5,     4,    18,    68,    21,    70,    22,    72,    44,    45,
+      46,    47,    48,    49,    17,    13,    14,    15,    16,     5,
+      23,    11,    12,    13,    14,    15,    16,     5,     3,     4,
+       5,    21,     7,     8,     9,    10,    17,    11,    12,    13,
+      14,    15,    16,    23,    18,    11,    12,    13,    14,    15,
+      16,    18,    18,     5,     6,    22,    15,    16,    21,    17,
+      17,    21,     5,     5,    17,    21,     5,    18,    39,    -1,
+      19,    21,    19,    19,    -1,    20,    20,    -1,    -1,    20
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
@@ -670,7 +668,7 @@ static const yytype_int8 yystos[] =
       40,    40,    18,    22,    11,    12,    13,    14,    15,    16,
       21,    18,    18,    33,    18,    21,    21,     5,    40,    40,
       40,    40,    40,    40,    21,    35,    18,    19,    19,    19,
-      29,    27,    32,    26,    20,    27,    20,    20
+      29,    27,    32,    27,    20,    27,    20,    20
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
@@ -1154,18 +1152,18 @@ yyreduce:
   case 13: /* $@1: %empty  */
 #line 50 "parser.y"
                            { in_while_block = 1; }
-#line 1158 "parser.tab.c"
+#line 1156 "parser.tab.c"
     break;
 
-  case 14: /* while_stmt: WHILE '(' expr ')' '{' $@1 stmt_list '}'  */
+  case 14: /* while_stmt: WHILE '(' expr ')' '{' $@1 stmt '}'  */
 #line 50 "parser.y"
-                                                                 {
+                                                            {
         in_while_block = 0;
         if (exec_if_block && !in_func_block) {
             printf("Detected while loop.\n");
         }
     }
-#line 1169 "parser.tab.c"
+#line 1167 "parser.tab.c"
     break;
 
   case 15: /* func_call: ID '(' param_list ')' ';'  */
@@ -1173,13 +1171,13 @@ yyreduce:
                               {
         printf("Function Called : %c\n", yyvsp[-4] + 'a');
     }
-#line 1177 "parser.tab.c"
+#line 1175 "parser.tab.c"
     break;
 
   case 16: /* $@2: %empty  */
 #line 65 "parser.y"
                                        { in_func_block = 1; }
-#line 1183 "parser.tab.c"
+#line 1181 "parser.tab.c"
     break;
 
   case 17: /* func_decl: FUNCTION ID '(' param_list ')' '{' $@2 stmt '}'  */
@@ -1188,13 +1186,13 @@ yyreduce:
         in_func_block = 0;
         printf("Function Declaration : %c\n", yyvsp[-7] + 'a');
     }
-#line 1192 "parser.tab.c"
+#line 1190 "parser.tab.c"
     break;
 
   case 20: /* $@3: %empty  */
 #line 76 "parser.y"
                     { exec_if_block = (yyvsp[-1] != 0); }
-#line 1198 "parser.tab.c"
+#line 1196 "parser.tab.c"
     break;
 
   case 21: /* if_stmt: IF '(' expr ')' $@3 '{' stmt '}'  */
@@ -1202,7 +1200,7 @@ yyreduce:
                                                                 {
         exec_if_block = 1;
     }
-#line 1206 "parser.tab.c"
+#line 1204 "parser.tab.c"
     break;
 
   case 22: /* increment_stmt: INC ID ';'  */
@@ -1219,7 +1217,7 @@ yyreduce:
 
         }
     }
-#line 1223 "parser.tab.c"
+#line 1221 "parser.tab.c"
     break;
 
   case 23: /* increment_stmt: ID INC ';'  */
@@ -1236,7 +1234,7 @@ yyreduce:
 
         }
     }
-#line 1240 "parser.tab.c"
+#line 1238 "parser.tab.c"
     break;
 
   case 24: /* print_stmt: PRINT '(' ID ')' ';'  */
@@ -1252,7 +1250,7 @@ yyreduce:
 
         }
     }
-#line 1256 "parser.tab.c"
+#line 1254 "parser.tab.c"
     break;
 
   case 25: /* decl_stmt: LET ID '=' expr ';'  */
@@ -1273,7 +1271,7 @@ yyreduce:
 
         }
     }
-#line 1277 "parser.tab.c"
+#line 1275 "parser.tab.c"
     break;
 
   case 26: /* assign_stmt: ID '=' expr ';'  */
@@ -1292,13 +1290,13 @@ yyreduce:
             
         }
     }
-#line 1296 "parser.tab.c"
+#line 1294 "parser.tab.c"
     break;
 
   case 27: /* expr: NUM  */
 #line 157 "parser.y"
         { yyval = yyvsp[0]; }
-#line 1302 "parser.tab.c"
+#line 1300 "parser.tab.c"
     break;
 
   case 28: /* expr: ID  */
@@ -1311,25 +1309,25 @@ yyreduce:
             yyval = symval[yyvsp[0]];
         }
     }
-#line 1315 "parser.tab.c"
+#line 1313 "parser.tab.c"
     break;
 
   case 29: /* expr: expr '+' expr  */
 #line 166 "parser.y"
                     { yyval = yyvsp[-2] + yyvsp[0]; }
-#line 1321 "parser.tab.c"
+#line 1319 "parser.tab.c"
     break;
 
   case 30: /* expr: expr '-' expr  */
 #line 167 "parser.y"
                     { yyval = yyvsp[-2] - yyvsp[0]; }
-#line 1327 "parser.tab.c"
+#line 1325 "parser.tab.c"
     break;
 
   case 31: /* expr: expr '*' expr  */
 #line 168 "parser.y"
                     { yyval = yyvsp[-2] * yyvsp[0]; }
-#line 1333 "parser.tab.c"
+#line 1331 "parser.tab.c"
     break;
 
   case 32: /* expr: expr '/' expr  */
@@ -1343,23 +1341,23 @@ yyreduce:
             yyval = yyvsp[-2] / yyvsp[0];
         }
     }
-#line 1347 "parser.tab.c"
+#line 1345 "parser.tab.c"
     break;
 
   case 33: /* expr: expr '>' expr  */
 #line 178 "parser.y"
                     { yyval = yyvsp[-2] > yyvsp[0]; }
-#line 1353 "parser.tab.c"
+#line 1351 "parser.tab.c"
     break;
 
   case 34: /* expr: expr '<' expr  */
 #line 179 "parser.y"
                     { yyval = yyvsp[-2] < yyvsp[0]; }
-#line 1359 "parser.tab.c"
+#line 1357 "parser.tab.c"
     break;
 
 
-#line 1363 "parser.tab.c"
+#line 1361 "parser.tab.c"
 
       default: break;
     }

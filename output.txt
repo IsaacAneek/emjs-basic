@@ -5,9 +5,8 @@ Assigned : c = 15
 Incremented a = 6
 Incremented a = 7
 Function Declaration : f
-Assigned : a = 8
-Printed : a = 8
+Printed : a = 7
 Detected while loop.
 Function Called : f
 Printed : c = 15
-Printed : a = 8
+Printed : a = 7
