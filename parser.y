@@ -47,7 +47,7 @@ stmt:
     ;
 
 while_stmt:
-    WHILE '(' expr ')' '{' { in_while_block = 1; } stmt_list '}' {
+    WHILE '(' expr ')' '{' { in_while_block = 1; } stmt '}' {
         in_while_block = 0;
         if (exec_if_block && !in_func_block) {
             printf("Detected while loop.\n");
