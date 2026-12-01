@@ -55,15 +55,13 @@ extern int yydebug;
     YYerror = 256,                 /* error  */
     YYUNDEF = 257,                 /* "invalid token"  */
     LET = 258,                     /* LET  */
-    CONST = 259,                   /* CONST  */
-    EQUAL = 260,                   /* EQUAL  */
-    INC = 261,                     /* INC  */
-    ID = 262,                      /* ID  */
-    NUM = 263,                     /* NUM  */
-    PRINT = 264,                   /* PRINT  */
-    IF = 265,                      /* IF  */
-    FUNCTION = 266,                /* FUNCTION  */
-    WHILE = 267                    /* WHILE  */
+    INC = 259,                     /* INC  */
+    ID = 260,                      /* ID  */
+    NUM = 261,                     /* NUM  */
+    PRINT = 262,                   /* PRINT  */
+    IF = 263,                      /* IF  */
+    FUNCTION = 264,                /* FUNCTION  */
+    WHILE = 265                    /* WHILE  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif

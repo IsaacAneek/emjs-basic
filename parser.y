@@ -17,7 +17,7 @@
 
 %}
 
-%token LET CONST EQUAL INC ID NUM PRINT IF FUNCTION WHILE
+%token LET INC ID NUM PRINT IF FUNCTION WHILE
 
 %left '<' '>'
 %left '+' '-'

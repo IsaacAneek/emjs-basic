@@ -8,8 +8,6 @@
 %%
 
 "let"   { return LET; }
-"const"     { return CONST; }
-"=="   { return EQUAL; }
 "++"   { return INC; }
 "print" { return PRINT; }
 "function" { return FUNCTION; }
